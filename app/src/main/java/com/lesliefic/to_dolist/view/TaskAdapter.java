@@ -1,8 +1,10 @@
 package com.lesliefic.to_dolist.view;
 
+import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -38,6 +40,29 @@ public class TaskAdapter extends RecyclerView.Adapter <TaskAdapter.TaskViewHolde
         Task task = taskList.get(position);
         holder.txtTitle.setText(task.task_title);
         holder.txtDescription.setText(task.task_description);
+
+
+        if (task.is_completed != null && task.is_completed){
+            holder.txtTitle.setPaintFlags(holder.txtTitle.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            holder.txtDescription.setPaintFlags(holder.txtDescription.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            holder.itemContainer.setBackgroundResource(R.drawable.item_task_style_complete);
+
+        }
+        else {
+            holder.txtTitle.setPaintFlags(holder.txtTitle.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
+            holder.txtDescription.setPaintFlags(holder.txtDescription.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
+            holder.itemContainer.setBackgroundResource(R.drawable.item_task_style_normal);
+        }
+
+        holder.itemView.setOnClickListener(v -> {
+            task.is_completed = !task.is_completed;
+            notifyItemChanged(position);
+
+            if (listener != null){
+                listener.onClick(position);
+            }
+        });
+
     }
 
     @Override
@@ -61,11 +86,15 @@ public class TaskAdapter extends RecyclerView.Adapter <TaskAdapter.TaskViewHolde
     public static class TaskViewHolder extends RecyclerView.ViewHolder{
 
         TextView txtTitle, txtDescription;
+        LinearLayout itemContainer;
+
 
         public TaskViewHolder(@NonNull View itemView, OnTaskClickListener listener){
             super (itemView);
             txtTitle = itemView.findViewById(R.id.tvTitle);
             txtDescription = itemView.findViewById(R.id.tvDescription);
+
+            itemContainer = itemView.findViewById(R.id.itemContainer);
 
             //Para el click normal
             itemView.setOnClickListener(v -> {
@@ -85,6 +114,8 @@ public class TaskAdapter extends RecyclerView.Adapter <TaskAdapter.TaskViewHolde
                 return true;
 
             });
+
+
         }
 
     }

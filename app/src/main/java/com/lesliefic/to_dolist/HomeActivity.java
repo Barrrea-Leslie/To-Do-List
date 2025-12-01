@@ -45,16 +45,13 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(int position) {
                 Task task = taskAdapter.getTaskAt(position);
-                Toast.makeText(HomeActivity.this, "Click" + task.task_title, Toast.LENGTH_SHORT).show();
-
-
             }
 
             @SuppressLint("SetTextI18n")
             @Override
             public void onLongClick(int position) {
                 Task task = taskAdapter.getTaskAt(position);
-                Toast.makeText(HomeActivity.this, "LongClick" + task.task_title, Toast.LENGTH_SHORT).show();
+                //Toast.makeText(HomeActivity.this, "LongClick" + task.task_title, Toast.LENGTH_SHORT).show();
 
                 View dialogView = getLayoutInflater().inflate(R.layout.modal_option_task, null);
 
@@ -71,6 +68,7 @@ public class HomeActivity extends AppCompatActivity {
                 btnDelete.setOnClickListener(v -> {
                     taskController.deleteTask(task);
                     taskAdapter.setData(taskController.getAllTask());
+                    Toast.makeText(HomeActivity.this, "Se elimino la tarea", Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
                 });
 
