@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".UpdateTask"
+    android:layout_margin="30dp">
+
+    <TextView
+        android:id="@+id/titlepage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="UPDATE TASK"
+
+        android:fontFamily="@font/passionone"
+        android:textSize="36sp"
+        android:textColor="@color/azul1"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <EditText
+        android:id="@+id/upTitle"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/input_title_style"
+
+        android:hint="TITLE"
+        android:inputType="text"
+        android:fontFamily="@font/passionone"
+        android:textSize="24sp"
+        android:textColorHint="@color/azulINput"
+
+        app:layout_constraintTop_toBottomOf="@+id/titlepage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:gravity="center"
+        android:layout_marginTop="30dp"
+        />
+
+    <EditText
+        android:id="@+id/upDescrption"
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:background="@drawable/input_description_style"
+
+        android:hint="Description..."
+        android:inputType="text"
+        android:fontFamily="@font/nunito"
+        android:textSize="20sp"
+        android:textColorHint="@color/azulINput"
+
+        app:layout_constraintTop_toBottomOf="@+id/upTitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:gravity="top"
+        android:padding="20dp"
+        android:layout_marginTop="30dp"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/upDescrption"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:orientation="horizontal"
+        android:gravity="center_horizontal"
+
+        >
+
+        <Button
+            android:id="@+id/btnCancelUp"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:text="Cancel"
+            android:textColor="@color/azulFuerte"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@+id/etDescription"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:background="@drawable/btn_add_style"
+            app:backgroundTint="@color/azulFondo"
+            />
+
+        <Button
+            android:id="@+id/btnUpdate"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:layout_marginStart="10dp"
+            android:text="Update"
+            app:layout_constraintTop_toBottomOf="@+id/etDescription"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:background="@drawable/btn_add_style"
+            app:backgroundTint="@color/azulFuerte"
+            />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

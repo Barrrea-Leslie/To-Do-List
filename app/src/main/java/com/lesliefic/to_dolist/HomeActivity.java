@@ -1,10 +1,15 @@
 package com.lesliefic.to_dolist;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -15,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.lesliefic.to_dolist.controller.TaskController;
 import com.lesliefic.to_dolist.model.Task;
+import com.lesliefic.to_dolist.view.OnTaskClickListener;
 import com.lesliefic.to_dolist.view.TaskAdapter;
 
 import java.util.List;
@@ -33,7 +39,61 @@ public class HomeActivity extends AppCompatActivity {
         RecyclerView recyclerViewTask = findViewById(R.id.recyclerTask);
         recyclerViewTask.setLayoutManager(new LinearLayoutManager(this));
 
-        taskAdapter = new TaskAdapter();
+
+
+        taskAdapter = new TaskAdapter(new OnTaskClickListener() {
+            @Override
+            public void onClick(int position) {
+                Task task = taskAdapter.getTaskAt(position);
+                Toast.makeText(HomeActivity.this, "Click" + task.task_title, Toast.LENGTH_SHORT).show();
+
+
+            }
+
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void onLongClick(int position) {
+                Task task = taskAdapter.getTaskAt(position);
+                Toast.makeText(HomeActivity.this, "LongClick" + task.task_title, Toast.LENGTH_SHORT).show();
+
+                View dialogView = getLayoutInflater().inflate(R.layout.modal_option_task, null);
+
+                AlertDialog dialog = new AlertDialog.Builder(HomeActivity.this)
+                        .setView(dialogView)
+                        .create();
+
+                TextView mdTaskTitle = dialogView.findViewById(R.id.mdTaskTitle);
+                mdTaskTitle.setText("Tarea: " + task.task_title);
+
+                //Boton eliminar tarea
+                Button btnDelete = dialogView.findViewById(R.id.btnDeleteTask);
+
+                btnDelete.setOnClickListener(v -> {
+                    taskController.deleteTask(task);
+                    taskAdapter.setData(taskController.getAllTask());
+                    dialog.dismiss();
+                });
+
+                //Boton actualizar tarea
+
+                Button btnUpdate = dialogView.findViewById(R.id.btnUpdateTask);
+
+                //dirigir a la pagina de actualizar y mnadar los datos de las tareas a esa actividada
+                btnUpdate.setOnClickListener(v -> {
+                    Intent intent = new Intent(HomeActivity.this, UpdateTask.class);
+                    intent.putExtra("task_id", task.id);
+                    intent.putExtra("task_title", task.task_title);
+                    intent.putExtra("task_description", task.task_description);
+                    dialog.dismiss();
+                    startActivity(intent);
+                });
+
+                dialog.show();
+
+            }
+        });
+
+
         recyclerViewTask.setAdapter(taskAdapter);
 
         taskController = new TaskController(this);
@@ -49,5 +109,12 @@ public class HomeActivity extends AppCompatActivity {
         });
 
 
+    }
+
+    //Actualizar despues de actualizar una tarea
+    @Override
+    protected void onResume() {
+        super.onResume();
+        taskAdapter.setData(taskController.getAllTask());
     }
 }

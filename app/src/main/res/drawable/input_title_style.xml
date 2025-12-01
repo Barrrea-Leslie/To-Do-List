@@ -9,7 +9,7 @@
     <item android:gravity="bottom">
         <shape>
             <size android:height="1dp" />
-            <solid android:color="#CCCCCC"/> <!-- gris bajito -->
+            <solid android:color="@color/azulINput"/> <!-- gris bajito -->
         </shape>
     </item>
 </layer-list>

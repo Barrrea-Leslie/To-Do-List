@@ -48,5 +48,15 @@ public class TaskController {
         return taskDao.getAllTasks();
     }
 
+    //Update task
+    public void updateBook(Task task){
+        taskDao.update(task);
+    }
+
+    //Delete book
+    public void deleteTask(Task task){
+        taskDao.delete(task);
+    }
+
 
 }

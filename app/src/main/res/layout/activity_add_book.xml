@@ -6,19 +6,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".AddBookActivity"
-    android:padding="50dp">
+    android:layout_margin="30dp">
 
-    <EditText
-        android:id="@+id/etTitle"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
+    <TextView
+        android:id="@+id/titlepage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CREATE TASK"
 
-        android:hint="Title"
-        android:gravity="center"
-        android:inputType="text"
         android:fontFamily="@font/passionone"
-        android:textSize="22sp"
-        android:background="@drawable/input_title_style"
+        android:textSize="36sp"
+        android:textColor="@color/azul1"
 
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -26,22 +24,42 @@
         />
 
     <EditText
+        android:id="@+id/etTitle"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/input_title_style"
+
+        android:hint="TITLE"
+        android:inputType="text"
+        android:fontFamily="@font/passionone"
+        android:textSize="24sp"
+        android:textColorHint="@color/azulINput"
+
+        app:layout_constraintTop_toBottomOf="@+id/titlepage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:gravity="center"
+        android:layout_marginTop="30dp"
+        />
+
+    <EditText
         android:id="@+id/etDescription"
         android:layout_width="match_parent"
-        android:layout_height="250dp"
-        android:padding="15dp"
-        android:gravity="top"
-        android:layout_marginTop="25dp"
-
-        android:hint="Descrption..."
-        android:inputType="textMultiLine"
-        android:fontFamily="@font/nunito"
-        android:textSize="20dp"
+        android:layout_height="400dp"
         android:background="@drawable/input_description_style"
+
+        android:hint="Description..."
+        android:inputType="text"
+        android:fontFamily="@font/nunito"
+        android:textSize="20sp"
+        android:textColorHint="@color/azulINput"
 
         app:layout_constraintTop_toBottomOf="@+id/etTitle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        android:gravity="top"
+        android:padding="20dp"
+        android:layout_marginTop="30dp"
         />
 
 
