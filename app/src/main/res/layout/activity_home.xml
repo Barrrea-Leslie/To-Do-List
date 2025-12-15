@@ -45,7 +45,17 @@
 
     </LinearLayout>
 
-
+    <ImageButton
+        android:id="@+id/btnHistory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btnAddTask"
+        android:layout_marginBottom="26dp"
+        android:layout_marginEnd="35dp"
+        android:src="@drawable/history_icon"
+        android:background="@drawable/style_btn_history"
+        />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/btnAddTask"

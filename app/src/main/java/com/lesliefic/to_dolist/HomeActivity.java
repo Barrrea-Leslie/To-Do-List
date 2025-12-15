@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -99,11 +100,17 @@ public class HomeActivity extends AppCompatActivity {
         taskAdapter.setData(tasks);
 
         FloatingActionButton btnAddTask;
+        ImageButton btnHistory;
 
         btnAddTask = findViewById(R.id.btnAddTask);
+        btnHistory = findViewById(R.id.btnHistory);
 
         btnAddTask.setOnClickListener(v -> {
             startActivity(new Intent(this, AddBookActivity.class));
+        });
+
+        btnHistory.setOnClickListener(v -> {
+            startActivity(new Intent(this, HistoryMain.class));
         });
 
 

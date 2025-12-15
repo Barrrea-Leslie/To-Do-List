@@ -9,4 +9,7 @@
     <color name="azulFondo">#E8F1FF</color>
     <color name="azulINput">#AACBF7</color>
 
+    <color name="optionSelect">#7FA7DC</color>
+    <color name="optionUnSelect">#7FA7DC</color>
+
 </resources>
